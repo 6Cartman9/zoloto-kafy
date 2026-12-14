@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Золото Кафы | Ювелирные салоны в Феодосии</title>
+<meta name="description" content="Каталог украшений из золота, серебра и натуральных камней. Фото, видео, цены и адреса четырёх салонов в Феодосии.">
+<link rel="icon" href="LogoZK.png"><link rel="stylesheet" href="style.css">
+<script defer src="catalog.js"></script><script defer src="app.js"></script></head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3.6 12.5C-2 6 6 0 12 6.7 18 0 26 6 20.4 12.5Z"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+<symbol id="glass" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6"/></symbol>
+<symbol id="tune" viewBox="0 0 24 24"><path d="M2 7h5m5 0h10M2 17h10m5 0h5"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></symbol>
+</svg>
+<header><a class="brand" href="#"><img src="LogoZK.png" alt="">Золото Кафы</a>
+<nav><a href="#catalog">Каталог</a><a href="#about">О нас</a><a href="#shops">Салоны</a><a href="#contacts">Контакты</a></nav>
+<div class="tools"><a class="city" href="#shops"><svg><use href="#pin"/></svg>Феодосия</a>
+<button id="search" aria-label="Поиск"><svg><use href="#glass"/></svg></button>
+<button id="menu" aria-expanded="false" aria-label="Меню"><svg viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button></div></header>
+<main><section class="hero">
+<div class="label">Ювелирные салоны</div>
+<h1>Золото Кафы</h1>
+<p>Украшения из золота и серебра<br>с драгоценными камнями</p>
+<a class="primary" href="#catalog">Смотреть каталог</a></section>
+<section id="catalog">
+<div class="row"><h2>Новые поступления</h2><button id="filter" aria-label="Фильтры"><svg><use href="#tune"/></svg>Фильтры</button></div>
+<div id="tabs"><button id="favorites">Избранное <sup></sup></button></div>
+<div id="options" hidden><input type="search" placeholder="Поиск по украшениям" aria-label="Поиск по украшениям"><select aria-label="Материал"><option value="">Все материалы</option><option value="золот">Золото</option><option value="серебр">Серебро</option><option value="жемчуг">Жемчуг</option></select><select aria-label="Сортировка"><option>Сначала с фото</option><option>Сначала новые</option><option>Сначала дешевле</option><option>Сначала дороже</option></select><button id="reset">Сбросить</button></div>
+<div id="grid"></div><button id="more">Показать ещё</button>
+<p class="note">Цены указаны на момент публикации. Уточняйте стоимость и наличие в салонах.</p></section>
+<section id="about"><img src="LogoZK.png" alt="Логотип Золото Кафы"><div><div class="label">О нас</div><h2>Золото Кафы</h2><p>В наших четырёх салонах в Феодосии вы можете примерить украшения из золота и серебра, подобрать серьги к кольцу или собрать комплект из натуральных камней.</p><p>Новые поступления с фотографиями и видео смотрите в наших сообществах.</p><div class="social"><a href="https://t.me/ZolotoKafiFeo">Telegram</a><a href="https://vk.ru/club173257893">ВКонтакте</a></div></div></section>
+<section id="shops"><h2>Салоны в Феодосии</h2><p>Ежедневно с 9:00 до 18:00</p><div id="map"></div></section>
+</main><footer id="contacts"><div><h2>Оптовые закупки</h2><p>Бусы, браслеты, серьги и кулоны из натуральных камней</p></div><a href="tel:+73656225005">8 (36562) 2-50-05</a></footer>
+<dialog><button id="close" aria-label="Закрыть">×</button><article></article></dialog></body></html>

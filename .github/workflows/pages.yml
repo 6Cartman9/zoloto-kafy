@@ -1,0 +1,64 @@
+name: Zoloto Kafy Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      refresh:
+        description: Обновить каталог из Telegram перед публикацией
+        type: boolean
+        default: true
+  schedule:
+    - cron: '17 */6 * * *'
+
+concurrency:
+  group: zoloto-pages
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    outputs:
+      publish: ${{ steps.save.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Обновить каталог
+        if: github.event_name == 'schedule' || inputs.refresh
+        run: node update.mjs
+      - name: Проверить файлы и сохранить изменения
+        id: save
+        run: |
+          node check.mjs
+          git add -- dist/catalog.js dist/media
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Обновление каталога Золото Кафы"
+            git push
+          elif [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            exit 0
+          fi
+          echo "publish=true" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-pages-artifact@v4
+        if: steps.save.outputs.publish == 'true'
+        with:
+          path: dist
+  deploy:
+    needs: prepare
+    if: needs.prepare.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Опубликовать на GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
