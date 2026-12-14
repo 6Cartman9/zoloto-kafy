@@ -110,3 +110,12 @@ article{display:block}#stage>*{height:43dvh}.details{padding:12px 18px 26px}.det
 }
 @media(max-width:360px){#filter{font-size:0;gap:0;width:44px;justify-content:center}.price{font-size:18px}#map a{font-size:15px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
+#tabs{flex-wrap:wrap;column-gap:clamp(14px,1.8vw,32px);row-gap:0;margin-bottom:12px}
+#total{color:#665b49;font-size:15px;margin:12px 0 20px}
+#pager{display:flex;justify-content:center;align-items:center;gap:12px;margin:36px 0 0}
+#pager select{flex:none;padding:10px 6px}
+#pager button{padding:10px 16px;border-radius:4px;background:var(--green);color:white}
+#pager button:disabled{opacity:.4;cursor:default}
+.telegram-cover,#stage .telegram-cover{display:grid;place-items:center;aspect-ratio:1/1.04;background:#123e34;color:white;border-radius:6px;margin-bottom:14px;text-align:center;padding:12px}
+#stage .telegram-cover{aspect-ratio:auto}
+@media(max-width:700px){.telegram-cover{aspect-ratio:4/5}#pager{gap:7px}#pager button{padding-inline:10px}#catalog h2{font-size:clamp(21px,6vw,32px)}}

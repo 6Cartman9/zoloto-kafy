@@ -1,3 +1,4 @@
+import {product} from './product.mjs'
 import fs from 'node:fs'
 import {execFile} from 'node:child_process'
 import {promisify} from 'node:util'
@@ -31,20 +32,18 @@ for(let page=0;page<20;page++){
  async function worker(){
  while(queue.length){
  const p=queue.shift(),id=parseInt(p)
- const desc=p.match(/js-message_text"[^>]*>(.*?)<\/div>/s)?.[1].replace(/<br\s*\/?>/g,'\n').replace(/<[^>]*>/g,'').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&#\d+;/g,'').replace(/[—–]/g,'-').split(/#|Гибкая система/)[0].replace(/_{3,}/g,'').trim()
+ const desc=p.match(/<div class="tgme_widget_message_text[^>]*>(.*?)<\/div>/s)?.[1].replace(/<br\s*\/?>/g,'\n').replace(/<[^>]*>/g,'').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(+n)).trim()
  if(!desc||!Number.isInteger(id))continue
- const prices=[...desc.matchAll(/Цена\s*[-–:—]?\s*([\d ,.\u00a0]+)\s*₽/gi)].map(m=>Number(m[1].replace(/[,.\s]/g,''))).filter(Boolean)
- const price=prices.length?Math.min(...prices):0
- const type=Object.entries({Кольца:'кольц',Серьги:'серьг',Подвески:'подвес|кулон',Браслеты:'браслет',Броши:'брошь',Комплекты:'комплект',Цепи:'цепь|цепоч',Колье:'колье|бусы'}).find(([,v])=>new RegExp(v,'i').test(desc.split('\n')[0].slice(0,55)))?.[0]
- if(!type&&!price)continue
  const base='media/'+id
  const urls=[...p.matchAll(/<a[^>]*tgme_widget_message_photo_wrap[^>]*background-image:\s*url\('([^']+)'\)/g)].map(m=>m[1])
  const photos=(await Promise.all(urls.map((url,i)=>media(url,base+'-'+(i+1)+'.jpg')))).filter(Boolean)
- const video=await media(p.match(/<video src="([^"]+)/)?.[1],base+'.mp4')
- if(!photos.length&&!video)continue
- const address=p.match(/Данное изделие[^<]*?(ул\.[^<]+)/i)?.[1]
- rows.set(id,{id,desc,price,prices,type:type||'Другие',photos,video,address})
- console.log(id,photos.length,video||'-'); count++
+ const sources=[...new Set([...p.matchAll(/<video src="([^"]+)/g)].map(m=>m[1]))]
+ const videos=(await Promise.all(sources.map((url,i)=>media(url,base+(i?'-v'+i:'')+'.mp4')))).filter(Boolean)
+ if(rows.has(id)&&(photos.length<rows.get(id).photos.length||(!videos.length&&rows.get(id).video))){count++;continue}
+ const item=product({id,desc,photos,videos,date:p.match(/datetime="([^"]+)/)?.[1]?.slice(0,10)})
+ if(!item)continue
+ rows.set(id,item)
+ console.log(id,photos.length,videos.length);count++
  }}
  await Promise.all(Array.from({length:4},worker))
  if(count){
